@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "hooks": {
+    "beforeShellExecution": [
+      {
+        "command": ".guardrails/hooks/guard-destructive.sh",
+        "timeout": 10
+      },
+      {
+        "command": ".guardrails/hooks/guard-git.sh",
+        "timeout": 10
+      },
+      {
+        "command": ".guardrails/hooks/guard-secrets.sh",
+        "timeout": 10
+      }
+    ],
+    "beforeReadFile": [
+      {
+        "command": ".guardrails/hooks/guard-secrets.sh",
+        "timeout": 10
+      }
+    ],
+    "preToolUse": [
+      {
+        "command": ".guardrails/hooks/guard-secrets.sh",
+        "matcher": "Write",
+        "timeout": 10
+      }
+    ]
+  }
+}
